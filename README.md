@@ -1,43 +1,85 @@
 <h1 align="center">FLIT* with DuoFuzzy-DDPG</h1>
 
 <p align="center">
-  <strong>Two fuzzy controllers for adaptive motion planning</strong>
+  <strong>Fuzzy Learning Informed Trees for high-dimensional motion planning</strong>
 </p>
 
 <p align="center">
-  <a href="#duofuzzy-ddpg">Method</a> ·
-  <a href="#model-library">Models</a> ·
-  <a href="#repository-guide">Code and experiments</a>
+  <a href="#how-it-works">Method</a> ·
+  <a href="#experiments">Experiments</a> ·
+  <a href="#models-and-code">Models and code</a> ·
+  <a href="#manuscript">Manuscript</a>
 </p>
 
 <p align="center">
-  <img src="figures/flit-robot-experiments.jpg" alt="FLIT* project website showing the physical dual-arm tomato-transfer experiment and planner comparison" width="920">
+  <a href="figures/paper/fuzzy-policy-overview.png"><img src="figures/paper/fuzzy-policy-overview.png" alt="FLIT* architecture, from valid and invalid samples to two fuzzy policies, shared-reward DDPG, and robot experiments" width="920"></a>
+  <br>
+  <sub>FLIT* overview from Figure 1 of the manuscript. Select the figure to see it at full resolution.</sub>
 </p>
 
-FLIT* (Fuzzy Learning Informed Trees) builds on LIT* for sampling-based motion planning. Its **DuoFuzzy** policy uses two fuzzy controllers. **B** sets the sample batch size, and **K** adjusts how many neighbors the planner queries. **Deep Deterministic Policy Gradient (DDPG)** trains both branches with shared rewards from validated path improvements.
+In a narrow passage, rejected samples reveal where the search is running into obstacles. **FLIT\*** uses that information to decide how many states to sample next and how many neighbors to query. Two Takagi–Sugeno–Kang (TSK) fuzzy actors make those decisions and learn from shared path-cost rewards via **Deep Deterministic Policy Gradient (DDPG)**.
 
-## DuoFuzzy-DDPG
+## How it works
 
-The policy plots below show how each trained controller responds across its input space. They come from the same policy used in the 2D random-rectangles experiment.
+1. **Observe.** Both branches receive the global invalid-sample ratio and a clipped proxy for the informed-set volume. Each branch also gets its own local invalid-sample ratio.
+2. **Adapt.** B-Net reads sample validity around the current best path to set the batch size. K-Net reads the neighborhood of the query state to choose a neighbor-count multiplier.
+3. **Learn.** The two actors have separate critics. A validated path event contributes a shared reward, discounted from each branch's decision time.
 
 <table>
   <tr>
-    <td align="center"><strong>B controller</strong></td>
-    <td align="center"><strong>K controller</strong></td>
+    <td align="center"><strong>B-Net · Batch size</strong></td>
+    <td align="center"><strong>K-Net · Neighbor multiplier</strong></td>
   </tr>
   <tr>
-    <td><img src="figures/RR2D_policy_cubes/RR2D_B_policy_cube.png" alt="Three-dimensional policy response for the B controller" width="440"></td>
-    <td><img src="figures/RR2D_policy_cubes/RR2D_K_policy_cube.png" alt="Three-dimensional policy response for the K controller" width="440"></td>
+    <td><img src="figures/paper/b-net-tensor.png" alt="Trained B-Net tensor and defuzzified sample batch size" width="390"></td>
+    <td><img src="figures/paper/k-net-tensor.png" alt="Trained K-Net tensor and defuzzified neighbor multiplier" width="390"></td>
   </tr>
 </table>
 
-<details>
-  <summary>Explore the four 2D planning environments</summary>
+<p align="center">
+  <img src="figures/paper/shared-reward-timeline.png" alt="Timeline showing how the initial path and a later improvement credit B-Net and K-Net decisions at different delays" width="650">
   <br>
-  <img src="figures/2d_scenes/four_2d_scenes.png" alt="Narrow Passage, Random Rectangles, Dividing Walls, and Goal Enclosure planning environments" width="920">
+  <sub>Figure 2. The same path event credits the active B-Net and K-Net decisions according to their individual delays.</sub>
+</p>
+
+## Experiments
+
+### Simulation
+
+The manuscript evaluates four obstacle geometries in **4D, 8D, and 16D**, with 100 runs per planner and task. FLIT* achieved the lowest median time to the initial path and the lowest median final path cost among the tested planners on all 12 tasks.
+
+<p align="center">
+  <a href="figures/paper/simulation-benchmarks.png"><img src="figures/paper/simulation-benchmarks.png" alt="Simulation results for 12 tasks, with success rate and median best path cost plotted over time" width="920"></a>
+  <br>
+  <sub>Figure 5. Success rate and best path cost over time. Select the figure for the full-resolution plots.</sub>
+</p>
+
+<details>
+  <summary>See the four obstacle geometries in 2D</summary>
+  <br>
+  <img src="figures/2d_scenes/four_2d_scenes.png" alt="Narrow Passage, Random Rectangles, Dividing Walls, and Goal Enclosure" width="900">
 </details>
 
-## Model library
+### Physical robots
+
+| Task | Configuration space | FLIT* success |
+| --- | --- | --- |
+| Dual-arm tomato transfer | 12D | 47 of 50 (94%) |
+| Unitree G1 shelf exchange | 14D | 32 of 50 (64%) |
+
+<p align="center">
+  <a href="figures/paper/physical-robot-results.png"><img src="figures/paper/physical-robot-results.png" alt="Real-robot motion sequences and success-rate and path-cost comparisons for the dual-arm and Unitree G1 tasks" width="850"></a>
+  <br>
+  <sub>Figure 6. Example motions and results from 50 trials per planner and task.</sub>
+</p>
+
+<details>
+  <summary>Preview the interactive robot gallery</summary>
+  <br>
+  <img src="figures/flit-robot-experiments.jpg" alt="Screenshot of the project website's dual-arm tomato-transfer gallery" width="900">
+</details>
+
+## Models and code
 
 | Collection | Files | Format |
 | --- | ---: | --- |
@@ -45,8 +87,6 @@ The policy plots below show how each trained controller responds across its inpu
 | [Fuzzy rule models](models/rules/) | 4 | Explicit rule models (`.model`) |
 
 Each filename starts with `flit_` followed by the first eight characters of the model's SHA-256 hash. Keep each companion JSON file beside its model for the training and configuration metadata.
-
-## Repository guide
 
 | Path | What to explore |
 | --- | --- |
@@ -56,3 +96,7 @@ Each filename starts with `flit_` followed by the first eight characters of the 
 | [configs/](configs/) | Planner presets, environments, and demo settings |
 | [visualization/](visualization/) | 2D experiments and visualization scripts |
 | [figures/](figures/) | Environment drawings, policy plots, and plotting scripts |
+
+## Manuscript
+
+*Duo-Branch Fuzzy System via DDPG with Shared Rewards for Batch and Neighbor Decisions in Motion Planning*. The architecture, tensor panels, reward timeline, and benchmark figures above come from the manuscript.
