@@ -7,8 +7,10 @@
 <p align="center">
   <a href="#how-it-works">Method</a> ·
   <a href="#experiments">Experiments</a> ·
+  <a href="#dependencies-and-installation">Installation</a> ·
+  <a href="#simple-usage">Usage</a> ·
   <a href="#models-and-code">Models and code</a> ·
-  <a href="#manuscript">Manuscript</a>
+  <a href="#citation">Citation</a>
 </p>
 
 <p align="center">
@@ -79,6 +81,47 @@ The manuscript evaluates four obstacle geometries in **4D, 8D, and 16D**, with 1
   <img src="figures/flit-robot-experiments.jpg" alt="Screenshot of the project website's dual-arm tomato-transfer gallery" width="900">
 </details>
 
+## Dependencies and installation
+
+Clone the repository and create a Python environment from the project root. Python 3.11 is a practical choice for the dependencies in [`requirements.txt`](requirements.txt).
+
+```sh
+git clone https://github.com/RobotzLd-lab/FLIT-DuoFuzzy-DDPG.git
+cd FLIT-DuoFuzzy-DDPG
+python -m venv .venv
+```
+
+Activate the environment and install the Python dependencies.
+
+| Platform | Activation command |
+| --- | --- |
+| Linux or macOS | `source .venv/bin/activate` |
+| Windows PowerShell | `.\.venv\Scripts\Activate.ps1` |
+
+```sh
+python -m pip install -r requirements.txt
+```
+
+**Native planner and training.** The [DDPG benchmark build](ddpg_training/CMakeLists.txt) expects a C++17 compiler, CMake 3.10 or newer, Boost, Eigen3, OpenSSL, and ODE. It also expects the companion OMPL/PDT workspace, including the PDT build at `ompl/pdt/build-fuzzy`, the OMPL installation at `install/ompl`, and the `paper_training` preparation package. A fresh clone provides the Python entry point and exported models. Running native benchmarks or training requires those companion components.
+
+## Simple usage
+
+Run these commands from the repository root.
+
+**Check the training interface**
+
+```sh
+python -m ddpg_training --help
+```
+
+**Inspect an exported fuzzy model**
+
+```sh
+python -c "import json; from pathlib import Path; model = json.loads(Path('models/rules/flit_fe14ef6e.model').read_text(encoding='utf-8')); print('Controllers:', ', '.join(model['controllers'])); print('Rules:', len(model['rule_order']))"
+```
+
+The example prints the B and K controllers and the number of fuzzy rules. To browse the available planner settings, open [`configs/planners/`](configs/planners/). With the native dependencies in place, `python -m ddpg_training preflight --help` shows the options for checking a training setup before starting a run.
+
 ## Models and code
 
 | Collection | Files | Format |
@@ -100,3 +143,5 @@ Each filename starts with `flit_` followed by the first eight characters of the 
 ## Manuscript
 
 *Duo-Branch Fuzzy System via DDPG with Shared Rewards for Batch and Neighbor Decisions in Motion Planning*. The architecture, tensor panels, reward timeline, and benchmark figures above come from the manuscript.
+
+## Citation
