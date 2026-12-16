@@ -1,0 +1,105 @@
+{
+  "experiment": {
+    "executable": "visualization",
+    "planner": "defaultRRTConnect",
+    "context": "defaultRandomRectangles2D",
+    "useOnlyThisConfig": false,
+    "seed": 160070,
+    "maxIterations": 240000,
+    "learnedStepsPerFrame": 64,
+    "showLearnedRules": true,
+    "loadDefaultPlannerConfig": true,
+    "precomputePlanningTimeSeconds": 0.21000000000000002,
+    "demoPlanningWindowSeconds": 0.2,
+    "plotCostAgainstTime": true,
+    "costPlotTimeMax": 0.2,
+    "replayFactor": 0.01
+  },
+  "planner": {
+    "defaultFLITstar": {
+      "options": {
+        "trainningModeOn": false
+      }
+    },
+    "defaultEITstar": {
+      "options": {
+        "batchSize": 75
+      }
+    },
+    "defaultFITstar": {
+      "options": {
+        "batchSize": 75
+      }
+    },
+    "defaultRRTConnect": {
+      "options": {
+        "maxEdgeLength": {
+          "2d": 0.6
+        }
+      }
+    }
+  },
+  "context": {
+    "RandomRectangles2D": {
+      "type": "RandomRectangles",
+      "objective": "defaultPathLength",
+      "maxTime": 0.1,
+      "dimensions": 2,
+      "boundarySideLengths": [
+        1,
+        1
+      ],
+      "start": [
+        -0.1,
+        -0.1
+      ],
+      "goal": [
+        0.3,
+        0.3
+      ],
+      "goalType": "GoalState",
+      "collisionCheckResolution": 5e-06,
+      "numObstacles": 20,
+      "maxSideLength": 0.2,
+      "minSideLength": 0.1
+    },
+    "RandomRectangles3D": {
+      "type": "RandomRectangles",
+      "objective": "defaultPathLength",
+      "maxTime": 0.1,
+      "dimensions": 3,
+      "boundarySideLengths": [
+        1,
+        1,
+        1
+      ],
+      "start": [
+        -0.1,
+        -0.1,
+        -0.1
+      ],
+      "goal": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "goalType": "GoalState",
+      "collisionCheckResolution": 5e-06,
+      "numObstacles": 50,
+      "maxSideLength": 0.2,
+      "minSideLength": 0.1
+    },
+    "defaultNarrowPassage2D": {
+      "contextFile": "/home/hu/ws_fuzzy/visualization/NP2D_training/runs/np2_rules_v2/deployment_context.json"
+    },
+    "defaultDividingWalls2D": {
+      "contextFile": "/home/hu/ws_fuzzy/visualization/NP2D_training/runs/dw2_rules_v2/deployment_context.json"
+    },
+    "defaultGoalEnclosure2D": {
+      "contextFile": "/home/hu/ws_fuzzy/visualization/NP2D_training/runs/ge2_rules_v2/deployment_context.json"
+    },
+    "defaultRandomRectangles2D": {
+      "contextFile": "/home/hu/ws_fuzzy/visualization/NP2D_training/runs/rr2_dense_v6_r093_pilot1/deployment_context.json"
+    }
+  }
+}

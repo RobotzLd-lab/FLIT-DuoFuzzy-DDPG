@@ -1,0 +1,74 @@
+{
+  "kind": "lit_fuzzy_ddpg_table_v1",
+  "role": "trained_checkpoint",
+  "version": "np4_fuzzy_ddpg_v1",
+  "reward_version": "benchmark_trajectory_v3",
+  "observation_version": "lit_observation_v1",
+  "config_sha256": "ccd85b92aaefc88aa617d3b75dbf37984f49e114dceccc516dfaf6c240964809",
+  "scene": {
+    "name": "defaultNarrowPassage4D",
+    "type": "NarrowPassage",
+    "objective": "PathLength",
+    "goalType": "GoalState",
+    "dimensions": 4,
+    "boundarySideLengths": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "start": [
+      -0.2,
+      0,
+      0,
+      0
+    ],
+    "goal": [
+      0.2,
+      0,
+      0,
+      0
+    ],
+    "maxTime": 0.35,
+    "collisionCheckResolution": 5e-06,
+    "wallThickness": 0.2,
+    "wallOffset": 0,
+    "passageWidth": 0.02,
+    "passageOffset": 0.1,
+    "geometry_jitter": false,
+    "free_volume": 0.804
+  },
+  "planner": {
+    "initialBatchSize": 200,
+    "rgg_eta": 1.1,
+    "radiusFactor": 1.001,
+    "repairFactor": 1.2,
+    "useKNearest": true,
+    "enablePruning": true,
+    "numInitialCollisionChecks": 15,
+    "trackApproximateSolutions": false,
+    "repairReverseSearchTreeUponCollisionDetection": false,
+    "collisionDetectionOnReverseSearch": true,
+    "resetSuboptimalityFactorOnEveryApproximation": false,
+    "enablePathShortcuts": false,
+    "samplingBias": 0,
+    "useMultiquery": false,
+    "search_initial_batch_before_adaptive_resampling": true,
+    "full_collision_check_order": "midpoint63_then_remaining_full_grid"
+  },
+  "axis_limits": [
+    0,
+    1
+  ],
+  "bins": 201,
+  "interpolation": "trilinear",
+  "B_round": "floor(value+0.5)",
+  "K_table_stores": "psiK",
+  "table": "models/tables/flit_cd102fbe.bin",
+  "table_sha256": "cd102fbe7d55dea56d24a12773c80b5e06906e0e07ee8f2df78681b24c5f197e",
+  "native_binary_sha256": "afb3eb8d0848b17d133bb6ae5b278804f54acd5c31f20a21199019b3e10c0f8c",
+  "worker_sha256": "a6477d3f7e183464687903fd24c4b1815a81f25897c508b59f2b3ce55384819e",
+  "episode": 192,
+  "export_cpu_threads": 4,
+  "inference_contract": "fuzzy_ddpg_v1"
+}

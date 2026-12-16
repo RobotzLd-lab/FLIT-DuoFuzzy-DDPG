@@ -1,0 +1,81 @@
+{
+  "kind": "lit_explicit_fuzzy_ddpg_v2",
+  "inference_contract": "fuzzy_rules_ddpg_v2",
+  "version": "ge2_firstcost_v3_g13",
+  "episode": 128,
+  "observation_version": "lit_observation_v1",
+  "scene": {
+    "type": "GoalEnclosure",
+    "objective": "PathLength",
+    "start": [
+      -0.4,
+      -0.2
+    ],
+    "goalType": "GoalState",
+    "goal": [
+      0.1,
+      0.0
+    ],
+    "maxTime": 0.6,
+    "dimensions": 2,
+    "boundarySideLengths": [
+      1,
+      1
+    ],
+    "collisionCheckResolution": 5e-06,
+    "goalOutsideWidth": 0.6,
+    "goalInsideWidth": 0.4,
+    "goalGapWidth": 0.02,
+    "name": "defaultGoalEnclosure2D",
+    "free_volume": 0.802,
+    "freeSpaceVolume": 0.802
+  },
+  "planner": {
+    "initialBatchSize": 1,
+    "numInitialCollisionChecks": 15,
+    "radiusFactor": 1.001,
+    "rgg_eta": 1.001,
+    "enablePruning": true,
+    "initialSuboptimalityFactor": 1.0
+  },
+  "table_sha256": "dec88a3e9f834e77113308684ef04082296173ca70f92607efa8bdfadecf9130",
+  "action_bounds": {
+    "B": [
+      20,
+      200
+    ],
+    "K": [
+      1,
+      6
+    ]
+  },
+  "B_round": "floor(value+0.5)",
+  "inputs": [
+    "global_invalid_ratio",
+    "branch_local_invalid_ratio",
+    "raw_informed_measure"
+  ],
+  "inference": "direct_normalized_product_TSK_no_tensor_interpolation",
+  "training_config_sha256": "aeae71f2ac3a5d725db3c87455977220cb964116f18b29f8303a84130c9dfcd1",
+  "training_constants": {
+    "B_n_step": 1,
+    "K_n_step": 8,
+    "updates_per_episode": 24,
+    "replay_capacity": 200000,
+    "batch_size": 128,
+    "critic_mc_auxiliary_weight": 0.5,
+    "gradient_norm_clip": 5.0,
+    "exploration_sigma_fraction_start": 0.12,
+    "exploration_sigma_fraction_end": 0.025
+  },
+  "geometry_sha256": "04fb573418e65c312b49289340b3ec2a860089f9eec88b1e18166a724592b734",
+  "training_source_sha256": "b955b5c7b119205041eb98784630c07e6f5dfeba84f3db6882a251ff8a1e0877",
+  "provenance": {
+    "source_model": "/home/hu/ws_fuzzy/visualization/NP2D_training/runs/ge2_firstcost_v3_g13_train2/exports/ep000128.model",
+    "source_sha256": "dec88a3e9f834e77113308684ef04082296173ca70f92607efa8bdfadecf9130",
+    "trained_on_this_map": true,
+    "new_training_performed": true,
+    "training_run": "/home/hu/ws_fuzzy/visualization/NP2D_training/runs/ge2_firstcost_v3_g13_train2",
+    "deployment_weights_unchanged": true
+  }
+}

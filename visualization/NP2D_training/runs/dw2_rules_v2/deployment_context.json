@@ -1,0 +1,41 @@
+{
+  "context": {
+    "defaultDividingWalls2D": {
+      "type": "DividingWalls",
+      "objective": "defaultPathLength",
+      "goalType": "GoalState",
+      "start": [
+        -0.45,
+        0.0
+      ],
+      "goal": [
+        0.45,
+        0.0
+      ],
+      "maxTime": 0.8,
+      "dimensions": 2,
+      "boundarySideLengths": [
+        1,
+        1
+      ],
+      "collisionCheckResolution": 5e-06,
+      "numWalls": 4,
+      "wallThicknesses": [
+        0.05,
+        0.1,
+        0.05,
+        0.1
+      ],
+      "numGaps": 6,
+      "gapWidths": [
+        0.05,
+        0.03,
+        0.01,
+        0.01,
+        0.03,
+        0.05
+      ],
+      "freeSpaceVolume": 0.754
+    }
+  }
+}

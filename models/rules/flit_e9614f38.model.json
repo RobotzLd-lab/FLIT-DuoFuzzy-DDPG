@@ -1,0 +1,109 @@
+{
+  "kind": "lit_explicit_fuzzy_ddpg_v2",
+  "inference_contract": "fuzzy_rules_ddpg_v2",
+  "version": "np2_gap_v4_frozen_np_transfer",
+  "episode": 128,
+  "observation_version": "lit_observation_v1",
+  "scene": {
+    "name": "defaultNarrowPassage2D",
+    "type": "NarrowPassage",
+    "objective": "PathLength",
+    "dimensions": 2,
+    "boundarySideLengths": [
+      1,
+      1
+    ],
+    "start": [
+      -0.35,
+      -0.1
+    ],
+    "goal": [
+      0.35,
+      -0.1
+    ],
+    "goalType": "GoalState",
+    "collisionCheckResolution": 5e-06,
+    "maxTime": 0.8,
+    "wallThickness": 0.12,
+    "wallOffset": 0.0,
+    "passageWidth": 0.02,
+    "passageOffset": 0.3,
+    "free_volume": 0.8824,
+    "freeSpaceVolume": 0.8824
+  },
+  "planner": {
+    "initialBatchSize": 1,
+    "numInitialCollisionChecks": 15,
+    "radiusFactor": 1.001,
+    "rgg_eta": 1.001,
+    "enablePruning": true,
+    "initialSuboptimalityFactor": 1.0
+  },
+  "table_sha256": "e9614f3802af7311496c4f8574b0c587c5e9435e3b91ef372cf4326002eb12b4",
+  "action_bounds": {
+    "B": [
+      20,
+      200
+    ],
+    "K": [
+      1,
+      6
+    ]
+  },
+  "B_round": "floor(value+0.5)",
+  "inputs": [
+    "global_invalid_ratio",
+    "branch_local_invalid_ratio",
+    "raw_informed_measure"
+  ],
+  "inference": "direct_normalized_product_TSK_no_tensor_interpolation",
+  "training_config_sha256": "241bade4e2adab118ba4913c2a5947d3b4a8a211b10b75c25a12499a7270e332",
+  "training_constants": {
+    "B_n_step": 1,
+    "K_n_step": 8,
+    "updates_per_episode": 24,
+    "replay_capacity": 200000,
+    "batch_size": 128,
+    "critic_mc_auxiliary_weight": 0.5,
+    "gradient_norm_clip": 5.0,
+    "exploration_sigma_fraction_start": 0.12,
+    "exploration_sigma_fraction_end": 0.025
+  },
+  "geometry_sha256": "7d2a8322e36bd7c08e7286d3b6af4eb3148c1ffce6954927c5825d37639a401f",
+  "training_source_sha256": "c828bd69cdd42b1bce7bfdedd38b1902235882b23acf47ae6ea2ea3bfec50764",
+  "source_training_scene": {
+    "name": "defaultNarrowPassage2D",
+    "type": "NarrowPassage",
+    "objective": "PathLength",
+    "dimensions": 2,
+    "boundarySideLengths": [
+      1,
+      1
+    ],
+    "start": [
+      -0.35,
+      -0.1
+    ],
+    "goal": [
+      0.35,
+      -0.1
+    ],
+    "goalType": "GoalState",
+    "collisionCheckResolution": 5e-06,
+    "maxTime": 0.6,
+    "wallThickness": 0.12,
+    "wallOffset": 0.0,
+    "passageWidth": 0.028,
+    "passageOffset": 0.3,
+    "free_volume": 0.88336,
+    "freeSpaceVolume": 0.88336
+  },
+  "source_geometry_sha256": "210a1f815780b13fc5449c020b54d5946e29c3340211dfe8d7e10e1afdd0a997",
+  "provenance": {
+    "source_model": "/home/hu/ws_fuzzy/visualization/NP2D_training/runs/np2_gap_v3_n05_train/exports/ep000128.model",
+    "source_sha256": "e9614f3802af7311496c4f8574b0c587c5e9435e3b91ef372cf4326002eb12b4",
+    "unchanged_policy_weights": true,
+    "trained_on_this_map": false,
+    "role": "Frozen NP policy, narrower deployment passage; no additional training"
+  }
+}

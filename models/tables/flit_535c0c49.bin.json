@@ -1,0 +1,83 @@
+{
+  "kind": "lit_fuzzy_ddpg_table_v2",
+  "role": "trained_checkpoint",
+  "version": "ge4_fuzzy_ddpg_v2",
+  "reward_version": "benchmark_trajectory_v4_first_solution",
+  "observation_version": "lit_observation_v1",
+  "config_sha256": "fc4741ada76eb14d64118b22492e54daa9ae9704dd9891243e77455ec11e384b",
+  "scene": {
+    "type": "GoalEnclosure",
+    "objective": "PathLength",
+    "start": [
+      -0.2,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "goalType": "GoalState",
+    "goal": [
+      0.2,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "maxTime": 0.2,
+    "dimensions": 4,
+    "boundarySideLengths": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "collisionCheckResolution": 5e-06,
+    "goalOutsideWidth": 0.225,
+    "goalInsideWidth": 0.2,
+    "goalGapWidth": 0.2,
+    "name": "defaultGoalEnclosure4D",
+    "geometry_jitter": false,
+    "free_volume": 0.999137109375
+  },
+  "planner": {
+    "initialBatchSize": 20,
+    "rgg_eta": 1.1,
+    "radiusFactor": 1.001,
+    "repairFactor": 1.2,
+    "useKNearest": true,
+    "enablePruning": true,
+    "numInitialCollisionChecks": 63,
+    "trackApproximateSolutions": false,
+    "repairReverseSearchTreeUponCollisionDetection": false,
+    "collisionDetectionOnReverseSearch": true,
+    "resetSuboptimalityFactorOnEveryApproximation": false,
+    "enablePathShortcuts": false,
+    "samplingBias": 0,
+    "useMultiquery": false,
+    "search_initial_batch_before_adaptive_resampling": true,
+    "full_collision_check_order": "midpoint63_then_remaining_full_grid"
+  },
+  "axis_limits": [
+    0,
+    1
+  ],
+  "bins": 201,
+  "interpolation": "trilinear",
+  "B_round": "floor(value+0.5)",
+  "K_table_stores": "psiK",
+  "table": "models/tables/flit_535c0c49.bin",
+  "table_sha256": "535c0c495c12468356b3a4fbecd862762a679f6d81f92a037ff55fde711052fe",
+  "native_binary_sha256": "16a1169b40d729f08353b3ee5d3dbc930cb0416f1c4cc85bef829eb5f745167c",
+  "worker_sha256": "2a61fb962479e5823b56abcf54a8f9a1d09d3ebd1c02a2ee8dff75da8212327b",
+  "episode": 192,
+  "export_cpu_threads": 4,
+  "inference_contract": "fuzzy_ddpg_v2",
+  "action_bounds": {
+    "B": [
+      20,
+      200
+    ],
+    "K": [
+      1,
+      15
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "kind": "lit_fuzzy_ddpg_table_v2",
+  "role": "trained_checkpoint",
+  "version": "ge8_fuzzy_ddpg_v1",
+  "reward_version": "benchmark_trajectory_v4_first_solution",
+  "observation_version": "lit_observation_v1",
+  "config_sha256": "096b9f5e635e6a019b86e7eb95c82533726cad14918879eecd62dd3a45e8885a",
+  "scene": {
+    "type": "GoalEnclosure",
+    "objective": "PathLength",
+    "start": [
+      -0.2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "goalType": "GoalState",
+    "goal": [
+      0.2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "maxTime": 0.5,
+    "dimensions": 8,
+    "boundarySideLengths": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "collisionCheckResolution": 5e-06,
+    "goalOutsideWidth": 0.225,
+    "goalInsideWidth": 0.2,
+    "goalGapWidth": 0.22,
+    "name": "defaultGoalEnclosure8D",
+    "geometry_jitter": false,
+    "free_volume": 0.9999963033863803
+  },
+  "planner": {
+    "initialBatchSize": 50,
+    "rgg_eta": 1.1,
+    "radiusFactor": 1.001,
+    "repairFactor": 1.2,
+    "useKNearest": true,
+    "enablePruning": true,
+    "numInitialCollisionChecks": 63,
+    "trackApproximateSolutions": false,
+    "repairReverseSearchTreeUponCollisionDetection": false,
+    "collisionDetectionOnReverseSearch": true,
+    "resetSuboptimalityFactorOnEveryApproximation": false,
+    "enablePathShortcuts": false,
+    "samplingBias": 0,
+    "useMultiquery": false,
+    "search_initial_batch_before_adaptive_resampling": true,
+    "full_collision_check_order": "midpoint63_then_remaining_full_grid"
+  },
+  "axis_limits": [
+    0,
+    1
+  ],
+  "bins": 201,
+  "interpolation": "trilinear",
+  "B_round": "floor(value+0.5)",
+  "K_table_stores": "psiK",
+  "table": "models/tables/flit_f97a5e1b.bin",
+  "table_sha256": "f97a5e1b5a747d8b85c9ca7217d8c62e2497c9d10be9421ca07eddb9ec06802a",
+  "native_binary_sha256": "16a1169b40d729f08353b3ee5d3dbc930cb0416f1c4cc85bef829eb5f745167c",
+  "worker_sha256": "6e964410a97a059b7a30277af3d6e7b54f4d2a415baa7ad1c35a5fdb8e2b59f1",
+  "episode": 192,
+  "export_cpu_threads": 4,
+  "inference_contract": "fuzzy_ddpg_v2",
+  "action_bounds": {
+    "B": [
+      20,
+      200
+    ],
+    "K": [
+      1,
+      15
+    ]
+  }
+}

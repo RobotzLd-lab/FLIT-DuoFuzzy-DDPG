@@ -1,0 +1,45 @@
+{
+  "experiment": {
+    "executable": "visualization",
+    "planner": "defaultFITstar",
+    "context": "defaultNarrowPassage2D",
+    "useOnlyThisConfig": false,
+    "seed": 221039,
+    "maxIterations": 240000,
+    "learnedStepsPerFrame": 64,
+    "showLearnedRules": true,
+    "loadDefaultPlannerConfig": false,
+    "precomputePlanningTimeSeconds": 0.26,
+    "demoPlanningWindowSeconds": 0.25,
+    "plotCostAgainstTime": true,
+    "costPlotTimeMax": 0.25,
+    "replayFactor": 0.01
+  },
+  "planner": {
+    "defaultFITstar": {
+      "type": "FITstar",
+      "isAnytime": true,
+      "report": {
+        "color": "pdt_fit",
+        "name": "FIT*"
+      },
+      "options": {
+        "radiusFactor": 1.001,
+        "repairFactor": 1.2,
+        "useKNearest": true,
+        "useAdaptiveBatchSize": true,
+        "enablePruning": true,
+        "trackApproximateSolutions": false,
+        "repairReverseSearchTreeUponCollisionDetection": false,
+        "collisionDetectionOnReverseSearch": true,
+        "numInitialCollisionChecks": 1,
+        "resetSuboptimalityFactorOnEveryApproximation": false
+      }
+    }
+  },
+  "context": {
+    "defaultNarrowPassage2D": {
+      "contextFile": "/home/hu/ws_fuzzy/visualization/NP2D_training/runs/np2_gap_v4_narrow_screen/delivery/deployment_context.json"
+    }
+  }
+}

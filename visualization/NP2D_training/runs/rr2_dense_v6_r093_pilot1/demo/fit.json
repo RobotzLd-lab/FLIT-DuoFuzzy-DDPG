@@ -1,0 +1,46 @@
+{
+  "experiment": {
+    "executable": "visualization",
+    "planner": "defaultFITstar",
+    "context": "defaultRandomRectangles2D",
+    "useOnlyThisConfig": false,
+    "seed": 160070,
+    "maxIterations": 240000,
+    "learnedStepsPerFrame": 64,
+    "showLearnedRules": true,
+    "loadDefaultPlannerConfig": false,
+    "precomputePlanningTimeSeconds": 0.21000000000000002,
+    "demoPlanningWindowSeconds": 0.2,
+    "plotCostAgainstTime": true,
+    "costPlotTimeMax": 0.2,
+    "replayFactor": 0.01
+  },
+  "planner": {
+    "defaultFITstar": {
+      "type": "FITstar",
+      "isAnytime": true,
+      "report": {
+        "color": "pdt_fit",
+        "name": "FIT*"
+      },
+      "options": {
+        "radiusFactor": 1.001,
+        "repairFactor": 1.2,
+        "useKNearest": true,
+        "useAdaptiveBatchSize": true,
+        "enablePruning": true,
+        "trackApproximateSolutions": false,
+        "repairReverseSearchTreeUponCollisionDetection": false,
+        "collisionDetectionOnReverseSearch": true,
+        "numInitialCollisionChecks": 1,
+        "resetSuboptimalityFactorOnEveryApproximation": false,
+        "batchSize": 75
+      }
+    }
+  },
+  "context": {
+    "defaultRandomRectangles2D": {
+      "contextFile": "/home/hu/ws_fuzzy/visualization/NP2D_training/runs/rr2_dense_v6_r093_pilot1/deployment_context.json"
+    }
+  }
+}

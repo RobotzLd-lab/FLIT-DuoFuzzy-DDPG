@@ -1,0 +1,45 @@
+{
+  "experiment": {
+    "executable": "visualization",
+    "planner": "defaultFITstar",
+    "context": "staggeredDividingWalls2D",
+    "useOnlyThisConfig": false,
+    "seed": 232006,
+    "maxIterations": 240000,
+    "learnedStepsPerFrame": 64,
+    "showLearnedRules": true,
+    "loadDefaultPlannerConfig": false,
+    "precomputePlanningTimeSeconds": 0.31,
+    "demoPlanningWindowSeconds": 0.3,
+    "plotCostAgainstTime": true,
+    "costPlotTimeMax": 0.3,
+    "replayFactor": 0.01
+  },
+  "planner": {
+    "defaultFITstar": {
+      "type": "FITstar",
+      "isAnytime": true,
+      "report": {
+        "color": "pdt_fit",
+        "name": "FIT*"
+      },
+      "options": {
+        "radiusFactor": 1.001,
+        "repairFactor": 1.2,
+        "useKNearest": true,
+        "useAdaptiveBatchSize": true,
+        "enablePruning": true,
+        "trackApproximateSolutions": false,
+        "repairReverseSearchTreeUponCollisionDetection": false,
+        "collisionDetectionOnReverseSearch": true,
+        "numInitialCollisionChecks": 1,
+        "resetSuboptimalityFactorOnEveryApproximation": false
+      }
+    }
+  },
+  "context": {
+    "staggeredDividingWalls2D": {
+      "contextFile": "/home/hu/ws_fuzzy/visualization/NP2D_training/runs/dw2_staggered_v4_screen/delivery/deployment_context.json"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "context": {
+    "defaultGoalEnclosure2D": {
+      "type": "GoalEnclosure",
+      "objective": "defaultPathLength",
+      "start": [
+        -0.4,
+        -0.2
+      ],
+      "goalType": "GoalState",
+      "goal": [
+        0.1,
+        0.0
+      ],
+      "maxTime": 0.8,
+      "dimensions": 2,
+      "boundarySideLengths": [
+        1,
+        1
+      ],
+      "collisionCheckResolution": 5e-06,
+      "goalOutsideWidth": 0.6,
+      "goalInsideWidth": 0.4,
+      "goalGapWidth": 0.02,
+      "freeSpaceVolume": 0.802
+    }
+  }
+}

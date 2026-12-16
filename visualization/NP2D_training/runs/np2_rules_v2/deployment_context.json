@@ -1,0 +1,28 @@
+{
+  "context": {
+    "defaultNarrowPassage2D": {
+      "type": "NarrowPassage",
+      "objective": "defaultPathLength",
+      "dimensions": 2,
+      "boundarySideLengths": [
+        1,
+        1
+      ],
+      "start": [
+        -0.35,
+        -0.1
+      ],
+      "goal": [
+        0.35,
+        -0.1
+      ],
+      "goalType": "GoalState",
+      "collisionCheckResolution": 5e-06,
+      "maxTime": 1.5,
+      "wallThickness": 0.2,
+      "wallOffset": 0.0,
+      "passageWidth": 0.03,
+      "passageOffset": 0.18
+    }
+  }
+}

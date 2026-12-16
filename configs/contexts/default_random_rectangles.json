@@ -1,0 +1,58 @@
+{
+    "context": {
+        "defaultRandomRectangles2D": {
+            "type": "RandomRectangles",
+            "objective": "defaultPathLength",
+            "maxTime": 0.5,
+            "dimensions": 2,
+            "boundarySideLengths" : [ 1, 1 ],
+            "start": [ -0.1, -0.1 ],
+            "goal": [ 0.4, 0.4 ],
+            "goalType": "GoalState",
+            "collisionCheckResolution": 0.000005,
+            "numObstacles": 30,
+            "maxSideLength": 0.2,
+            "minSideLength": 0.15
+        },
+        "defaultRandomRectangles3D": {
+            "type": "RandomRectangles",
+            "objective": "defaultPathLength",
+            "maxTime": 0.4,
+            "dimensions": 3,
+            "boundarySideLengths" : [ 1, 1, 1 ],
+            "start": [ -0.1, -0.1, -0.1 ],
+            "goal": [ 0.4, 0.4, 0.4 ],
+            "goalType": "GoalState",
+            "collisionCheckResolution": 0.000005,
+            "numObstacles": 35,
+            "maxSideLength": 0.2,
+            "minSideLength": 0.1
+        },
+        "defaultRandomRectangles4D": {
+            "contextFile": "/home/hu/ws_fuzzy/ddpg_training/runs/rr4_ddpg_v18/deployment_context.json",
+            "maxTime": 1.5
+        },
+        "defaultRandomRectangles8D": {
+           "contextFile": "/home/hu/ws_fuzzy/ddpg_training/runs/rr8_ddpg_v1/deployment_context.json",
+            "maxTime": 6.0
+        },
+        "defaultRandomRectangles16D": {
+            "contextFile": "/home/hu/ws_fuzzy/ddpg_training/runs/rr16_ddpg_v1/deployment_context.json",
+            "maxTime": 12.0
+        },
+        "defaultRandomRectangles32D": {
+            "type": "RandomRectangles",
+            "objective": "defaultPathLength",
+            "maxTime": 0.4,
+            "dimensions": 32,
+            "boundarySideLengths" : [ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ],
+            "start": [ -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1 ],
+            "goal": [ 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4 ],
+            "goalType": "GoalState",
+            "collisionCheckResolution": 0.000005,
+            "numObstacles": 30,
+            "maxSideLength": 3.0,
+            "minSideLength": 0.5
+        }
+    }
+}

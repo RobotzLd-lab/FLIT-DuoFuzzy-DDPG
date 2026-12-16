@@ -1,0 +1,48 @@
+{
+  "scene": {
+    "type": "GoalEnclosure",
+    "objective": "PathLength",
+    "start": [
+      -0.2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "goalType": "GoalState",
+    "goal": [
+      0.2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "maxTime": 0.5,
+    "dimensions": 8,
+    "boundarySideLengths": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "collisionCheckResolution": 5e-06,
+    "goalOutsideWidth": 0.225,
+    "goalInsideWidth": 0.2,
+    "goalGapWidth": 0.22,
+    "name": "defaultGoalEnclosure8D",
+    "geometry_jitter": false,
+    "free_volume": 0.9999963033863803
+  },
+  "frozen_before_training": true,
+  "source": "/home/hu/ws_fuzzy/ddpg_training/review/ge8_20261115/geometry_decision.json"
+}

@@ -1,0 +1,242 @@
+{
+  "kind": "lit_explicit_fuzzy_ddpg_v2",
+  "inference_contract": "fuzzy_rules_ddpg_v2",
+  "version": "dw2_staggered_v4_frozen_deployment",
+  "episode": 384,
+  "observation_version": "lit_observation_v1",
+  "scene": {
+    "name": "staggeredDividingWalls2D",
+    "type": "RandomRectangles",
+    "objective": "PathLength",
+    "maxTime": 0.8,
+    "dimensions": 2,
+    "boundarySideLengths": [
+      1,
+      1
+    ],
+    "start": [
+      -0.45,
+      0
+    ],
+    "goal": [
+      0.45,
+      0
+    ],
+    "goalType": "GoalState",
+    "collisionCheckResolution": 5e-06,
+    "numObstacles": 12,
+    "minSideLength": 0.001,
+    "maxSideLength": 1.0,
+    "fixedObstacles": [
+      {
+        "center": [
+          -0.3,
+          -0.365
+        ],
+        "widths": [
+          0.050000000000000044,
+          0.27
+        ]
+      },
+      {
+        "center": [
+          -0.3,
+          -0.04499999999999999
+        ],
+        "widths": [
+          0.050000000000000044,
+          0.33
+        ]
+      },
+      {
+        "center": [
+          -0.3,
+          0.32
+        ],
+        "widths": [
+          0.050000000000000044,
+          0.36
+        ]
+      },
+      {
+        "center": [
+          -0.09999999999999998,
+          -0.315
+        ],
+        "widths": [
+          0.09999999999999999,
+          0.37
+        ]
+      },
+      {
+        "center": [
+          -0.09999999999999998,
+          0.05999999999999999
+        ],
+        "widths": [
+          0.09999999999999999,
+          0.33999999999999997
+        ]
+      },
+      {
+        "center": [
+          -0.09999999999999998,
+          0.375
+        ],
+        "widths": [
+          0.09999999999999999,
+          0.25
+        ]
+      },
+      {
+        "center": [
+          0.09999999999999998,
+          -0.37
+        ],
+        "widths": [
+          0.04999999999999999,
+          0.26
+        ]
+      },
+      {
+        "center": [
+          0.09999999999999998,
+          -0.055
+        ],
+        "widths": [
+          0.04999999999999999,
+          0.33
+        ]
+      },
+      {
+        "center": [
+          0.09999999999999998,
+          0.315
+        ],
+        "widths": [
+          0.04999999999999999,
+          0.37
+        ]
+      },
+      {
+        "center": [
+          0.30000000000000004,
+          -0.31
+        ],
+        "widths": [
+          0.09999999999999998,
+          0.38
+        ]
+      },
+      {
+        "center": [
+          0.30000000000000004,
+          0.06999999999999999
+        ],
+        "widths": [
+          0.09999999999999998,
+          0.33999999999999997
+        ]
+      },
+      {
+        "center": [
+          0.30000000000000004,
+          0.38
+        ],
+        "widths": [
+          0.09999999999999998,
+          0.24
+        ]
+      }
+    ],
+    "free_volume": 0.712,
+    "freeSpaceVolume": 0.712
+  },
+  "planner": {
+    "initialBatchSize": 20,
+    "numInitialCollisionChecks": 15,
+    "radiusFactor": 1.001,
+    "rgg_eta": 1.1,
+    "enablePruning": true
+  },
+  "table_sha256": "82a36712903b5836b0e403e5e9dfe38b2a9bf3c9b7cad8eca30bcb66221119c9",
+  "action_bounds": {
+    "B": [
+      20,
+      200
+    ],
+    "K": [
+      1,
+      6
+    ]
+  },
+  "B_round": "floor(value+0.5)",
+  "inputs": [
+    "global_invalid_ratio",
+    "branch_local_invalid_ratio",
+    "raw_informed_measure"
+  ],
+  "inference": "direct_normalized_product_TSK_no_tensor_interpolation",
+  "training_config_sha256": "e7775550ea0c3090f20d36892f03b839b66d1975c8cf7a2a352bbf91a71a1b8e",
+  "training_constants": {
+    "B_n_step": 1,
+    "K_n_step": 8,
+    "updates_per_episode": 24,
+    "replay_capacity": 200000,
+    "batch_size": 128,
+    "critic_mc_auxiliary_weight": 0.5,
+    "gradient_norm_clip": 5.0,
+    "exploration_sigma_fraction_start": 0.12,
+    "exploration_sigma_fraction_end": 0.025
+  },
+  "geometry_sha256": "2f5ced8654200c78f3e5bb9cfa57a8c4e04e1ab161b2bddfe3d814721b777438",
+  "training_source_sha256": "4c60f93b4ac993a6435c658949fd49bfc208e198e317acf78a0b58d39f0682f2",
+  "source_training_scene": {
+    "type": "DividingWalls",
+    "objective": "PathLength",
+    "goalType": "GoalState",
+    "start": [
+      -0.45,
+      0.0
+    ],
+    "goal": [
+      0.45,
+      0.0
+    ],
+    "maxTime": 0.8,
+    "dimensions": 2,
+    "boundarySideLengths": [
+      1,
+      1
+    ],
+    "collisionCheckResolution": 5e-06,
+    "numWalls": 4,
+    "wallThicknesses": [
+      0.05,
+      0.1,
+      0.05,
+      0.1
+    ],
+    "numGaps": 6,
+    "gapWidths": [
+      0.05,
+      0.03,
+      0.01,
+      0.01,
+      0.03,
+      0.05
+    ],
+    "name": "defaultDividingWalls2D",
+    "free_volume": 0.754,
+    "freeSpaceVolume": 0.754
+  },
+  "source_geometry_sha256": "1e3c70cc857702198982519ce9b6aadd74dcea7974c74d00b3ecde5897764f25",
+  "provenance": {
+    "source_model": "/home/hu/ws_fuzzy/visualization/NP2D_training/runs/dw2_rules_v2/exports/ep000384.model",
+    "source_sha256": "82a36712903b5836b0e403e5e9dfe38b2a9bf3c9b7cad8eca30bcb66221119c9",
+    "unchanged_policy_weights": true,
+    "same_training_geometry": false,
+    "new_training_performed": false,
+    "role": "Previously trained DW model, explicit selected-map deployment"
+  }
+}

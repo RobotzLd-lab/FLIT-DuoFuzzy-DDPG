@@ -1,0 +1,97 @@
+{
+  "kind": "lit_fuzzy_ddpg_table_v1",
+  "role": "trained_checkpoint",
+  "version": "dw8_fuzzy_ddpg_v1",
+  "reward_version": "benchmark_trajectory_v4_first_solution",
+  "observation_version": "lit_observation_v1",
+  "config_sha256": "333bcf7553a6cdc317747e058e3acd41c86d5c0746615d6666ebf2367d802a86",
+  "scene": {
+    "type": "DividingWalls",
+    "objective": "PathLength",
+    "start": [
+      -0.45,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "goal": [
+      0.45,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "goalType": "GoalState",
+    "maxTime": 0.6,
+    "dimensions": 8,
+    "boundarySideLengths": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "collisionCheckResolution": 5e-06,
+    "numWalls": 3,
+    "wallThicknesses": [
+      0.05,
+      0.1,
+      0.05
+    ],
+    "numGaps": 6,
+    "gapWidths": [
+      0.05,
+      0.03,
+      0.01,
+      0.01,
+      0.03,
+      0.05
+    ],
+    "name": "defaultDividingWalls8D",
+    "geometry_jitter": false,
+    "free_volume": 0.836
+  },
+  "planner": {
+    "initialBatchSize": 50,
+    "rgg_eta": 1.1,
+    "radiusFactor": 1.001,
+    "repairFactor": 1.2,
+    "useKNearest": true,
+    "enablePruning": true,
+    "numInitialCollisionChecks": 31,
+    "trackApproximateSolutions": false,
+    "repairReverseSearchTreeUponCollisionDetection": false,
+    "collisionDetectionOnReverseSearch": true,
+    "resetSuboptimalityFactorOnEveryApproximation": false,
+    "enablePathShortcuts": false,
+    "samplingBias": 0,
+    "useMultiquery": false,
+    "search_initial_batch_before_adaptive_resampling": true,
+    "full_collision_check_order": "midpoint63_then_remaining_full_grid"
+  },
+  "axis_limits": [
+    0,
+    1
+  ],
+  "bins": 201,
+  "interpolation": "trilinear",
+  "B_round": "floor(value+0.5)",
+  "K_table_stores": "psiK",
+  "table": "models/tables/flit_03aeb129.bin",
+  "table_sha256": "03aeb129dbaff352bee78ddc39ad8a1b29bc247f735a7c71afe9ff8dea1b2f27",
+  "native_binary_sha256": "5ad46421dcee6fbaee70ed1c8787327a7a35b7dc86e3eefc92e5dfc898c31f8d",
+  "worker_sha256": "e9239e3771daed88267dd53a1bd853a72aa2b620bbdb7fe87d580aed241feaf5",
+  "episode": 192,
+  "export_cpu_threads": 4,
+  "inference_contract": "fuzzy_ddpg_v1"
+}
