@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="#how-it-works">2 fuzzy actors</a> &nbsp; · &nbsp;
-  <a href="#models-and-code">16 trained models</a> &nbsp; · &nbsp;
+  <a href="#models-and-code">trained models</a> &nbsp; · &nbsp;
   <a href="#simulation">12 simulation tasks</a> &nbsp; · &nbsp;
   <a href="#physical-robots">2 robot platforms</a>
 </p>
