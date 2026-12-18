@@ -5,17 +5,17 @@
 </p>
 
 <p align="center">
-  <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy-DDPG/"><strong>Project website</strong></a> &nbsp; · &nbsp;
-  <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy-DDPG/#results">Interactive experiments</a> &nbsp; · &nbsp;
-  <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy-DDPG/#video">Video</a> &nbsp; · &nbsp;
-  <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy-DDPG/#paper">Paper</a>
+  <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy-DDPG/"><strong>🌐 Project website</strong></a> &nbsp; · &nbsp;
+  <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy-DDPG/#results">🧪 Interactive experiments</a> &nbsp; · &nbsp;
+  <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy-DDPG/#video">🎬 Video</a> &nbsp; · &nbsp;
+  <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy-DDPG/#paper">📄 Paper</a>
 </p>
 
 <p align="center">
-  <a href="#how-it-works">2 fuzzy actors</a> &nbsp; · &nbsp;
-  <a href="#models-and-code">trained models</a> &nbsp; · &nbsp;
-  <a href="#simulation">12 simulation tasks</a> &nbsp; · &nbsp;
-  <a href="#physical-robots">2 robot platforms</a>
+  <a href="#how-it-works">🧠 2 fuzzy actors</a> &nbsp; · &nbsp;
+  <a href="#models-and-code">📦 trained models</a> &nbsp; · &nbsp;
+  <a href="#simulation">📊 12 simulation tasks</a> &nbsp; · &nbsp;
+  <a href="#physical-robots">🤖 2 robot platforms</a>
 </p>
 
 <p align="center">
