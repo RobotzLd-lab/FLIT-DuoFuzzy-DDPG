@@ -339,3 +339,18 @@ body:lang(zh-CN) .fl-motive h2,body:lang(zh-CN) .fl-paper h2{line-height:1.17;le
 .fl-video h2{margin:0 0 24px;font-size:clamp(1.8rem,3vw,3rem);line-height:1.15}
 .fl-video video{display:block;width:min(100%,1120px);height:auto;aspect-ratio:16/9;margin:auto;background:#000;border-radius:12px}
 .fl-author-space{height:clamp(96px,10vw,150px)}
+
+/* Keep all five navigation links visible on compact screens. */
+@media (min-width:621px) and (max-width:760px){
+  html{scroll-padding-top:100px}
+  .fl-nav-inner{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;padding-block:7px}
+  .fl-nav-end{grid-column:2;grid-row:1;justify-content:flex-end}
+  .fl-nav nav{grid-column:1/-1;grid-row:2;justify-content:space-between}
+}
+@media (max-width:620px){
+  .fl-nav nav{gap:4px;flex-wrap:wrap}
+}
+@media (max-width:380px){
+  .fl-nav nav a{font-size:.875rem}
+  .fl-nav-inner{padding-inline:10px}
+}
