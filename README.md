@@ -5,6 +5,13 @@
 </p>
 
 <p align="center">
+  <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy-DDPG/"><strong>Project website</strong></a> &nbsp; · &nbsp;
+  <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy-DDPG/#results">Interactive experiments</a> &nbsp; · &nbsp;
+  <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy-DDPG/#video">Video</a> &nbsp; · &nbsp;
+  <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy-DDPG/#paper">Paper</a>
+</p>
+
+<p align="center">
   <a href="#how-it-works">2 fuzzy actors</a> &nbsp; · &nbsp;
   <a href="#models-and-code">trained models</a> &nbsp; · &nbsp;
   <a href="#simulation">12 simulation tasks</a> &nbsp; · &nbsp;
@@ -273,7 +280,7 @@ FLIT\* reached a **94%** success rate on the dual-arm task and **64%** on the G1
 <details>
   <summary>Preview the interactive robot gallery</summary>
   <br>
-  <img src="figures/flit-robot-experiments.jpg" alt="Screenshot of the project website's dual-arm tomato-transfer gallery" width="900">
+  <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy-DDPG/#rx-robots"><img src="figures/flit-robot-experiments.jpg" alt="Open the interactive robot gallery on the FLIT* project website" width="900"></a>
 </details>
 
 ## Models and code
